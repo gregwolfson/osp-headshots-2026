@@ -29,9 +29,6 @@ window.GALLERY = {
       "order": 2,
       "photos": [
         {
-          "file": "DSC00175"
-        },
-        {
           "file": "DSC00178"
         },
         {
