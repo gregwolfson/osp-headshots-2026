@@ -4,7 +4,9 @@
   var people = G.people || [];
   var LKEY = "headshot-picks:v2:" + (G.client || "gallery");
   var picks = {};          // { personId: { file, at, note } }  confirmed choices
-  var online = false;      // true when save.php answers (site is on the web host)
+  var online = false;      // true when the save service answers
+  var pending = 0;         // saves in flight
+  var lastChange = 0;      // time of the latest local change
   var app = document.getElementById("app");
 
   // ---------- helpers ----------
@@ -53,9 +55,12 @@
   }
   function post(body) {
     if (!online) return Promise.resolve(null);
+    pending++; lastChange = Date.now();
+    var done = function () { pending--; lastChange = Date.now(); };
     // text/plain keeps this a "simple" request, which Google Apps Script accepts from another site
     return fetch(G.saveUrl || "save.php", { method: "POST", headers: { "Content-Type": G.saveUrl ? "text/plain;charset=utf-8" : "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j && j.error || "Save failed"); return j; }); });
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j && j.error || "Save failed"); return j; }); })
+      .then(function (j) { done(); return j; }, function (e) { done(); throw e; });
   }
   function choose(p, file) {
     var before = picks[p.id];
@@ -261,9 +266,9 @@
     lbImg.src = full(ph.file); lbImg.alt = lbP.name + ", photo " + (lbI + 1);
     document.getElementById("lbName").textContent = lbP.name;
     document.getElementById("lbCount").textContent = "Photo " + (lbI + 1) + " of " + lbP.photos.length + (ph.favorite ? " · ★ your favorite on the day" : "");
-    var conf = confirmed(lbP) === ph.file, pending = !confirmed(lbP) && pickOf(lbP) === ph.file;
+    var conf = confirmed(lbP) === ph.file, isPend = !confirmed(lbP) && pickOf(lbP) === ph.file;
     document.getElementById("lbPick").classList.toggle("on", conf);
-    document.getElementById("lbPickText").textContent = conf ? "Confirmed (click to undo)" : pending ? "Confirm this photo" : "Choose this photo";
+    document.getElementById("lbPickText").textContent = conf ? "Confirmed (click to undo)" : isPend ? "Confirm this photo" : "Choose this photo";
   }
   document.getElementById("lbClose").addEventListener("click", closeLB);
   document.getElementById("lbPrev").addEventListener("click", function () { lbI = (lbI + lbP.photos.length - 1) % lbP.photos.length; drawLB(); });
@@ -284,10 +289,15 @@
 
   // ---------- refresh from the server now and then, so the status stays current ----------
   function refresh() {
-    if (!online || lb.classList.contains("open")) return;
-    fetchState().then(function () {
+    // Never let a background refresh overwrite a choice that is still saving or was just made.
+    if (!online || pending || lb.classList.contains("open")) return;
+    var startedAt = Date.now();
+    var url = G.saveUrl || "save.php";
+    fetch(url + (G.saveUrl ? "?t=" + startedAt : ""), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || pending || lastChange >= startedAt) return;
+      picks = j.picks || {};
       updateProgress();
-      if (current && location.hash.indexOf("p/") > -1 || single) { if (renderPerson.redraw) renderPerson.redraw(); }
+      if (current && renderPerson.redraw) renderPerson.redraw();
       else if (renderHome.redraw) renderHome.redraw();
     }, function () {});
   }
