@@ -1,7 +1,7 @@
 window.GALLERY = {
   "title": "Headshot Selection",
   "client": "Maryland Office of Procurement",
-  "studio": "Borderline Media",
+  "studio": "The Baskin Group",
   "dueDate": "",
   "saveUrl": "https://script.google.com/macros/s/AKfycbxcWtuz-3J9obFKASxBXXFxHzVJr1WQ1JhNj_k4a8Y0sawPba4OjwOMHc57OWfTvvQ/exec",
   "people": [

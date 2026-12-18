@@ -295,7 +295,7 @@
   // ---------- init ----------
   document.getElementById("hTitle").textContent = G.title || "Headshot Selection";
   document.title = (G.title || "Headshot Selection") + (G.client ? " – " + G.client : "");
-  document.getElementById("hSub").textContent = (G.client || "") + (G.studio ? " · Photos by " + G.studio : "");
+  document.getElementById("hSub").textContent = (G.client || "") + (G.studio ? " · " + G.studio : "");
   document.getElementById("foot").textContent = "Choices save automatically. You can come back and change yours at any time.";
   function start() { updateProgress(); route(false); }
   if (location.protocol === "file:" && !G.saveUrl) { picks = loadLocal(); start(); }

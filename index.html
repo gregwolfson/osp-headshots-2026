@@ -5,31 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Headshot Selection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="brand/tbg-logo-white.png">
 <style>
   :root {
-    --bg: #f6f5f2; --card: #ffffff; --ink: #1d232b; --muted: #636b75; --line: #e2e0db;
-    --accent: #12355b; --accent-soft: #e6edf5; --gold: #b8860b; --gold-soft: #fbf3df;
-    --ok: #1f7a4a; --ok-soft: #e4f3ea; --warn: #a65b00; --warn-soft: #fdf0e1;
+    /* The Baskin Group palette: deep plum, copper, tan, warm cream */
+    --bg: #f5f0eb; --card: #ffffff; --ink: #221c2c; --muted: #6b6070; --line: #e4dbd2;
+    --accent: #221c2c; --accent-soft: #ede5dc; --gold: #9a5a4b; --gold-soft: #f3e4dc;
+    --copper: #b37263; --tan: #d4ad94; --plum2: #4e4254;
+    --ok: #2f7a55; --ok-soft: #e3f1e8; --warn: #4e4254; --warn-soft: #ede5dc;
     --radius: 12px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  body { font: 16px/1.5 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
          background: var(--bg); color: var(--ink); }
   button { font: inherit; cursor: pointer; }
   a { color: var(--accent); }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-  header.top { background: var(--accent); color: #fff; }
+  header.top { background: var(--accent); color: #fff; border-bottom: 3px solid var(--copper); }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 52px; height: 52px; display: block; }
+  .brand .divider { width: 1px; align-self: stretch; background: rgba(255,255,255,.25); }
+  h1, h2, h3, .folder .name { font-family: "Libre Caslon Text", "Big Caslon", Georgia, serif; }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
-  header.top h1 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+  header.top h1 { font-size: 22px; margin: 0; font-weight: 400; letter-spacing: .2px; }
   header.top .sub { opacity: .8; font-size: 14px; }
   .progress { display: flex; align-items: center; gap: 12px; font-size: 14px; }
   .bar { width: 180px; height: 8px; background: rgba(255,255,255,.25); border-radius: 99px; overflow: hidden; }
-  .bar { display: flex; } .bar > i, .bar > b { display: block; height: 100%; width: 0; transition: width .3s; } .bar > i { background: #7fd6a4; } .bar > b { background: rgba(255,255,255,.55); }
+  .bar { display: flex; } .bar > i, .bar > b { display: block; height: 100%; width: 0; transition: width .3s; } .bar > i { background: #8fd1ac; } .bar > b { background: var(--tan); }
   .btn { border: 1px solid transparent; border-radius: 8px; padding: 9px 16px; font-weight: 600; font-size: 15px; }
   .btn.primary { background: var(--accent); color: #fff; }
-  .btn.primary:hover { background: #0c2643; }
+  .btn.primary:hover { background: var(--plum2); }
   .btn.light { background: #fff; color: var(--accent); }
   .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
   .btn.ghost:hover { background: #fff; }
@@ -146,9 +156,13 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <div>
-      <h1 id="hTitle">Headshot Selection</h1>
-      <div class="sub" id="hSub"></div>
+    <div class="brand">
+      <img src="brand/tbg-logo-white.png" alt="The Baskin Group">
+      <span class="divider"></span>
+      <div>
+        <h1 id="hTitle">Headshot Selection</h1>
+        <div class="sub" id="hSub"></div>
+      </div>
     </div>
     <div class="progress">
       <div style="text-align:right">
