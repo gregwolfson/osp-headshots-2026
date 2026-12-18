@@ -7,7 +7,7 @@ window.GALLERY = {
   "people": [
     {
       "id": "p01",
-      "name": "Jeff Newsome",
+      "name": "Natalie Grasso",
       "session": "Baltimore, Dec 15",
       "order": 1,
       "photos": [
@@ -24,7 +24,7 @@ window.GALLERY = {
     },
     {
       "id": "p02",
-      "name": "Natalie Grasso",
+      "name": "Jeff Newsome",
       "session": "Baltimore, Dec 15",
       "order": 2,
       "photos": [
@@ -41,7 +41,7 @@ window.GALLERY = {
     },
     {
       "id": "p03",
-      "name": "Tone Hansford",
+      "name": "Yaa Ampofo",
       "session": "Baltimore, Dec 15",
       "order": 3,
       "photos": [
@@ -58,7 +58,7 @@ window.GALLERY = {
     },
     {
       "id": "p04",
-      "name": "Kareen Davis",
+      "name": "Tone Hansford",
       "session": "Baltimore, Dec 15",
       "order": 4,
       "photos": [
@@ -75,7 +75,7 @@ window.GALLERY = {
     },
     {
       "id": "p05",
-      "name": "Monica Franklin",
+      "name": "Kareen Davis",
       "session": "Baltimore, Dec 15",
       "order": 5,
       "photos": [
@@ -92,7 +92,7 @@ window.GALLERY = {
     },
     {
       "id": "p06",
-      "name": "Yaa Ampofo",
+      "name": "Monica Franklin",
       "session": "Baltimore, Dec 15",
       "order": 6,
       "photos": [
@@ -372,7 +372,7 @@ window.GALLERY = {
     },
     {
       "id": "p22",
-      "name": "Jazmin Cryor",
+      "name": "Sherreon Washington",
       "session": "Annapolis, Dec 16",
       "order": 22,
       "photos": [
@@ -390,7 +390,7 @@ window.GALLERY = {
     },
     {
       "id": "p23",
-      "name": "Sherreon Washington",
+      "name": "Jazmin Cryor",
       "session": "Annapolis, Dec 16",
       "order": 23,
       "photos": [
@@ -408,7 +408,7 @@ window.GALLERY = {
     },
     {
       "id": "p24",
-      "name": "Leslie Wodday",
+      "name": "Joe Kimaiga",
       "session": "Annapolis, Dec 16",
       "order": 24,
       "photos": [
@@ -426,7 +426,7 @@ window.GALLERY = {
     },
     {
       "id": "p25",
-      "name": "Joan Plater",
+      "name": "Leslie Wodday",
       "session": "Annapolis, Dec 16",
       "order": 25,
       "photos": [
@@ -443,7 +443,7 @@ window.GALLERY = {
     },
     {
       "id": "p26",
-      "name": "Brandford Quartey",
+      "name": "Joan Plater",
       "session": "Annapolis, Dec 16",
       "order": 26,
       "photos": [
@@ -460,7 +460,7 @@ window.GALLERY = {
     },
     {
       "id": "p27",
-      "name": "YLan Nguyen",
+      "name": "Brandford Quartey",
       "session": "Annapolis, Dec 16",
       "order": 27,
       "photos": [
@@ -479,7 +479,7 @@ window.GALLERY = {
     },
     {
       "id": "p28",
-      "name": "Joe Kimaiga",
+      "name": "YLan Nguyen",
       "session": "Annapolis, Dec 16",
       "order": 28,
       "photos": [
@@ -658,7 +658,7 @@ window.GALLERY = {
     },
     {
       "id": "p38",
-      "name": "Dominic Edet",
+      "name": "Kemi Adesina",
       "session": "Annapolis, Dec 16",
       "order": 38,
       "photos": [
@@ -694,7 +694,7 @@ window.GALLERY = {
     },
     {
       "id": "p40",
-      "name": "Kemi Adesina",
+      "name": "Dominic Edet",
       "session": "Annapolis, Dec 16",
       "order": 40,
       "photos": [
